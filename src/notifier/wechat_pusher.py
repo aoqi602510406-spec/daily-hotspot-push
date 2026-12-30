@@ -58,6 +58,33 @@ def _push_wxpusher(
     }
 
 
+def _push_wxpusher_spt(
+    title: str,
+    html_content: str,
+    spt: str,
+    full_report_url: str = "",
+    timeout: int = 15,
+) -> Dict[str, Any]:
+    url = "https://wxpusher.zjiecode.com/api/send/message/simple-push"
+    payload: Dict[str, Any] = {
+        "spt": spt,
+        "content": html_content,
+        "summary": title[:96],
+        "contentType": 2,  # 2 = HTML
+    }
+    if full_report_url:
+        payload["url"] = full_report_url
+    resp = requests.post(url, json=payload, timeout=timeout)
+    resp.raise_for_status()
+    data = resp.json()
+    ok = bool(data.get("success")) or int(data.get("code", -1)) == 1000
+    return {
+        "channel": "WxPusher-SPT",
+        "ok": ok,
+        "message": str(data.get("msg") or data),
+    }
+
+
 def _build_wecom_markdown(
     title: str,
     card_by_category: Dict[str, List[NewsItem]],
@@ -124,6 +151,7 @@ def push_all_channels(
     results: List[Dict[str, Any]] = []
 
     pushplus_token = os.getenv("PUSHPLUS_TOKEN", "").strip()
+    wxpusher_spt = os.getenv("WXPUSHER_SPT", "").strip()
     wxpusher_token = os.getenv("WXPUSHER_APP_TOKEN", "").strip()
     wxpusher_uids = [u.strip() for u in os.getenv("WXPUSHER_UID", "").split(",") if u.strip()]
     wecom_webhook = os.getenv("WECOM_WEBHOOK", "").strip()
@@ -133,6 +161,19 @@ def push_all_channels(
             results.append(_push_pushplus(title, html_content, pushplus_token))
         except Exception as exc:
             results.append({"channel": "PushPlus", "ok": False, "message": f"{type(exc).__name__}: {exc}"})
+
+    if wxpusher_spt:
+        try:
+            results.append(
+                _push_wxpusher_spt(
+                    title,
+                    html_content,
+                    wxpusher_spt,
+                    full_report_url=full_report_url,
+                )
+            )
+        except Exception as exc:
+            results.append({"channel": "WxPusher-SPT", "ok": False, "message": f"{type(exc).__name__}: {exc}"})
 
     if wxpusher_token and wxpusher_uids:
         try:
