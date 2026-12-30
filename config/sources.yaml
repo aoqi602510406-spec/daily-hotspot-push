@@ -1,0 +1,324 @@
+# 每日国内外 & AI 热点微信推送系统 · 25+ 信源配置
+# 每个信源均可单独 enabled: false 禁用，或调整 weight / max_items
+
+rss:
+  # ==================== 🤖 AI 前沿热点 ====================
+  - name: "OpenAI Blog"
+    category: "ai"
+    url: "https://openai.com/news/rss.xml"
+    lang: "en"
+    weight: 9.8
+    max_items: 12
+
+  - name: "Google DeepMind Blog"
+    category: "ai"
+    url: "https://deepmind.google/blog/rss.xml"
+    lang: "en"
+    weight: 9.5
+    max_items: 10
+
+  - name: "Anthropic News"
+    category: "ai"
+    url: "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_news.xml"
+    lang: "en"
+    weight: 9.6
+    max_items: 10
+
+  - name: "Hugging Face Blog"
+    category: "ai"
+    url: "https://huggingface.co/blog/feed.xml"
+    lang: "en"
+    weight: 9.0
+    max_items: 12
+
+  - name: "MIT Tech Review AI"
+    category: "ai"
+    url: "https://www.technologyreview.com/topic/artificial-intelligence/feed"
+    lang: "en"
+    weight: 9.0
+    max_items: 12
+
+  - name: "TechCrunch AI"
+    category: "ai"
+    url: "https://techcrunch.com/category/artificial-intelligence/feed/"
+    lang: "en"
+    weight: 8.6
+    max_items: 15
+
+  - name: "The Verge AI"
+    category: "ai"
+    url: "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml"
+    lang: "en"
+    weight: 8.5
+    max_items: 15
+
+  - name: "VentureBeat AI"
+    category: "ai"
+    url: "https://venturebeat.com/category/ai/feed/"
+    lang: "en"
+    weight: 8.4
+    max_items: 12
+
+  - name: "Hacker News AI"
+    category: "ai"
+    url: "https://hnrss.org/frontpage?points=80"
+    lang: "en"
+    weight: 8.8
+    max_items: 20
+    filter_keywords:
+      - "AI"
+      - "LLM"
+      - "GPT"
+      - "Claude"
+      - "Gemini"
+      - "OpenAI"
+      - "Anthropic"
+      - "DeepSeek"
+      - "Qwen"
+      - "Llama"
+      - "Agent"
+      - "MCP"
+      - "model"
+      - "neural"
+      - "inference"
+      - "GPU"
+      - "NVIDIA"
+      - "transformer"
+      - "diffusion"
+      - "reasoning"
+      - "open weight"
+      - "machine learning"
+
+  - name: "Reddit r/LocalLLaMA"
+    category: "ai"
+    url: "https://www.reddit.com/r/LocalLLaMA/hot/.rss?limit=15"
+    lang: "en"
+    weight: 8.2
+    max_items: 12
+
+  - name: "arXiv cs.AI"
+    category: "ai"
+    url: "https://rss.arxiv.org/rss/cs.AI"
+    lang: "en"
+    weight: 7.6
+    max_items: 10
+
+  - name: "量子位"
+    category: "ai"
+    url: "https://www.qbitai.com/feed"
+    lang: "zh"
+    weight: 9.2
+    max_items: 15
+
+  - name: "少数派 AI"
+    category: "ai"
+    url: "https://sspai.com/feed"
+    lang: "zh"
+    weight: 8.2
+    max_items: 12
+    filter_keywords:
+      - "AI"
+      - "大模型"
+      - "效率"
+      - "Claude"
+      - "GPT"
+      - "Gemini"
+      - "开源"
+      - "自动化"
+      - "Agent"
+      - "MCP"
+
+  # ==================== 🌍 国际大新闻 ====================
+  - name: "BBC 中文"
+    category: "world"
+    url: "https://feeds.bbci.co.uk/zhongwen/simp/rss.xml"
+    lang: "zh"
+    weight: 9.5
+    max_items: 18
+
+  - name: "FT 中文"
+    category: "world"
+    url: "https://www.ftchinese.com/rss/news"
+    lang: "zh"
+    weight: 9.2
+    max_items: 15
+
+  - name: "NPR World"
+    category: "world"
+    url: "https://feeds.npr.org/1004/rss.xml"
+    lang: "en"
+    weight: 9.0
+    max_items: 15
+
+  - name: "CNBC World"
+    category: "world"
+    url: "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100727362"
+    lang: "en"
+    weight: 9.0
+    max_items: 15
+
+  - name: "CBS News World"
+    category: "world"
+    url: "https://www.cbsnews.com/latest/rss/world"
+    lang: "en"
+    weight: 8.7
+    max_items: 15
+
+  - name: "ABC News World"
+    category: "world"
+    url: "https://abcnews.go.com/abcnews/internationalheadlines"
+    lang: "en"
+    weight: 8.7
+    max_items: 15
+
+  - name: "France 24 World"
+    category: "world"
+    url: "https://www.france24.com/en/rss"
+    lang: "en"
+    weight: 8.6
+    max_items: 15
+
+  - name: "Sky News World"
+    category: "world"
+    url: "https://feeds.skynews.com/feeds/rss/world.xml"
+    lang: "en"
+    weight: 8.5
+    max_items: 15
+
+  - name: "The Guardian World"
+    category: "world"
+    url: "https://www.theguardian.com/world/rss"
+    lang: "en"
+    weight: 9.0
+    max_items: 15
+
+  - name: "NYT World"
+    category: "world"
+    url: "https://rss.nytimes.com/services/xml/rss/nyt/World.xml"
+    lang: "en"
+    weight: 9.1
+    max_items: 15
+
+  # ==================== 🇨🇳 国内热点要闻（主流媒体/财经 RSS） ====================
+  - name: "界面新闻"
+    category: "china"
+    url: "https://a.jiemian.com/index.php?m=article&a=rss"
+    lang: "zh"
+    weight: 8.9
+    max_items: 18
+
+  - name: "IT之家"
+    category: "china"
+    url: "https://www.ithome.com/rss/"
+    lang: "zh"
+    weight: 8.2
+    max_items: 18
+
+  - name: "虎嗅网"
+    category: "china"
+    url: "https://www.huxiu.com/rss/0.xml"
+    lang: "zh"
+    weight: 8.4
+    max_items: 15
+
+# ==================== 🇨🇳 国内综合热榜 & 快讯接口 ====================
+hotlists:
+  - name: "联合早报"
+    category: "world"
+    provider: "newsnow"
+    newsnow_id: "zaobao"
+    lang: "zh"
+    weight: 9.4
+    max_items: 18
+
+  - name: "财联社电报"
+    category: "china"
+    provider: "cls"
+    newsnow_id: "cls-telegraph"
+    lang: "zh"
+    weight: 9.0
+    max_items: 18
+
+  - name: "华尔街见闻"
+    category: "china"
+    provider: "wallstreetcn"
+    newsnow_id: "wallstreetcn-quick"
+    lang: "zh"
+    weight: 8.7
+    max_items: 15
+
+  - name: "澎湃热榜"
+    category: "china"
+    provider: "thepaper"
+    newsnow_id: "thepaper"
+    lang: "zh"
+    weight: 9.0
+    max_items: 15
+
+  - name: "知乎热榜"
+    category: "china"
+    provider: "zhihu"
+    newsnow_id: "zhihu"
+    lang: "zh"
+    weight: 8.6
+    max_items: 18
+
+  - name: "百度热搜"
+    category: "china"
+    provider: "baidu"
+    newsnow_id: "baidu"
+    lang: "zh"
+    weight: 8.2
+    max_items: 18
+
+  - name: "微博热搜"
+    category: "china"
+    provider: "weibo"
+    newsnow_id: "weibo"
+    lang: "zh"
+    weight: 7.8
+    max_items: 18
+
+  - name: "B站热门"
+    category: "china"
+    provider: "bilibili"
+    newsnow_id: "bilibili-hot-search"
+    lang: "zh"
+    weight: 7.8
+    max_items: 15
+
+  - name: "今日头条热榜"
+    category: "china"
+    provider: "toutiao"
+    newsnow_id: "toutiao"
+    lang: "zh"
+    weight: 8.2
+    max_items: 18
+
+# ==================== ⭐ 每日 GitHub 推荐 ====================
+github:
+  enabled: true
+  weight: 9.0
+  trending:
+    - name: "GitHub Trending 总榜"
+      language: ""
+      since: "daily"
+      max_items: 15
+    - name: "GitHub Trending Python"
+      language: "python"
+      since: "daily"
+      max_items: 10
+    - name: "GitHub Trending TypeScript"
+      language: "typescript"
+      since: "daily"
+      max_items: 10
+  search_dark_horses:
+    enabled: true
+    name: "GitHub 近7天黑马"
+    days: 7
+    min_stars: 120
+    max_items: 12
+    queries:
+      - "(ai OR llm OR agent OR mcp OR claude OR rag OR workflow) stars:>=120"
+      - "stars:>=250"
+  fallback_newsnow_id: "github-trending-today"
