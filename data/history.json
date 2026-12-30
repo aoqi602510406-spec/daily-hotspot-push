@@ -1,4 +1,152 @@
 {
-  "updated_at": "",
-  "items": []
+  "updated_at": "2026-12-30T10:39:03.367348+00:00",
+  "items": [
+    {
+      "url_norm": "https://www.qbitai.com/2026/12/520043.html",
+      "title_fp": "387103d00973884f",
+      "title": "OpenAI 初代机器人负责人“倒戈”：端到端学习十年，不如让大模型替人写代码",
+      "category": "ai",
+      "pushed_at": "2026-12-30T10:39:03.367348+00:00"
+    },
+    {
+      "url_norm": "https://www.qbitai.com/2026/12/520085.html",
+      "title_fp": "b4df6ec93036044c",
+      "title": "阿里发布新一代语音模型Qwen-Audio-4，语音合成登顶全球第一",
+      "category": "ai",
+      "pushed_at": "2026-12-30T10:39:03.367348+00:00"
+    },
+    {
+      "url_norm": "https://arxiv.org/abs/2612.45484",
+      "title_fp": "bec81f39fec5bf7c",
+      "title": "How Many Agents Can an LLM Route Over? Accuracy, Latency, and Cost in a Producti",
+      "category": "ai",
+      "pushed_at": "2026-12-30T10:39:03.367348+00:00"
+    },
+    {
+      "url_norm": "https://arxiv.org/abs/2612.45506",
+      "title_fp": "dcb67fcc41e26bec",
+      "title": "The Label Is Not the Truth: Rethinking How We Evaluate LLM Judges for Enterprise",
+      "category": "ai",
+      "pushed_at": "2026-12-30T10:39:03.367348+00:00"
+    },
+    {
+      "url_norm": "https://sspai.com/post/121914",
+      "title_fp": "b356120555d1daf8",
+      "title": "派早报：摩尔线程发布 MTT S180 显卡等多款新品、2027 年两新政策公布等",
+      "category": "ai",
+      "pushed_at": "2026-12-30T10:39:03.367348+00:00"
+    },
+    {
+      "url_norm": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
+      "title_fp": "936424ab2049e935",
+      "title": "Anthropic removes Claude feature that silently scanned your devices",
+      "category": "ai",
+      "pushed_at": "2026-12-30T10:39:03.367348+00:00"
+    },
+    {
+      "url_norm": "https://github.com/0x0funky/agent-sprite-forge",
+      "title_fp": "b7a01d5da7c70670",
+      "title": "0x0funky/agent-sprite-forge",
+      "category": "github",
+      "pushed_at": "2026-12-30T10:39:03.367348+00:00"
+    },
+    {
+      "url_norm": "https://github.com/yushui2022/moltskin-browser",
+      "title_fp": "1ab59740b3d7b758",
+      "title": "yushui2022/Moltskin-Browser",
+      "category": "github",
+      "pushed_at": "2026-12-30T10:39:03.367348+00:00"
+    },
+    {
+      "url_norm": "https://github.com/nousresearch/hermes-agent",
+      "title_fp": "7e5bcdc64e0d0f8a",
+      "title": "NousResearch/hermes-agent",
+      "category": "github",
+      "pushed_at": "2026-12-30T10:39:03.367348+00:00"
+    },
+    {
+      "url_norm": "https://github.com/opendatalab/mineru",
+      "title_fp": "234c9336f07efb9b",
+      "title": "opendatalab/MinerU",
+      "category": "github",
+      "pushed_at": "2026-12-30T10:39:03.367348+00:00"
+    },
+    {
+      "url_norm": "https://github.com/bittersecurity/decepticon",
+      "title_fp": "e15a2df0dcf173b7",
+      "title": "BitterSecurity/Decepticon",
+      "category": "github",
+      "pushed_at": "2026-12-30T10:39:03.367348+00:00"
+    },
+    {
+      "url_norm": "https://www.cnbc.com/2026/12/29/google-says-attacker-stole-code-of-gemini-ai-models-in-cyber-breach.html",
+      "title_fp": "ee5955cb04e33189",
+      "title": "Google says attacker stole code of Gemini AI models in cyber breach",
+      "category": "world",
+      "pushed_at": "2026-12-30T10:39:03.367348+00:00"
+    },
+    {
+      "url_norm": "https://www.cnbc.com/2026/12/30/anthropic-claude-privacy-backlash.html",
+      "title_fp": "a6facdd1296fca49",
+      "title": "Claude Desktop privacy backlash tests Anthropic’s safety pitch",
+      "category": "world",
+      "pushed_at": "2026-12-30T10:39:03.367348+00:00"
+    },
+    {
+      "url_norm": "https://www.cbsnews.com/live-updates/cuba-us-strikes-trump-un-world-response",
+      "title_fp": "a023814183d0366a",
+      "title": "Trump says U.S. is having \"extremely good talks\" with Cuba",
+      "category": "world",
+      "pushed_at": "2026-12-30T10:39:03.367348+00:00"
+    },
+    {
+      "url_norm": "https://www.npr.org/2026/12/29/g-s1-161551/mongolia-enthrones-11-year-old-boy-as-new-spiritual-leader-drawing-chinas-criticism",
+      "title_fp": "47542d0f2c29047c",
+      "title": "Mongolia enthrones 11-year-old boy as new spiritual leader, drawing China's crit",
+      "category": "world",
+      "pushed_at": "2026-12-30T10:39:03.367348+00:00"
+    },
+    {
+      "url_norm": "https://www.zaochenbao.com/news/china/202612/3088031.html",
+      "title_fp": "a035d04426cee912",
+      "title": "华为今年营收创新高 称AI晶片需求旺盛",
+      "category": "world",
+      "pushed_at": "2026-12-30T10:39:03.367348+00:00"
+    },
+    {
+      "url_norm": "https://www.cls.cn/detail/2577367",
+      "title_fp": "ac14ace466ea2907",
+      "title": "中国诚通：将用好股票回购增持再贷款政策 坚决做好常态化稳市工作",
+      "category": "china",
+      "pushed_at": "2026-12-30T10:39:03.367348+00:00"
+    },
+    {
+      "url_norm": "https://www.cls.cn/detail/2577395",
+      "title_fp": "a2d1468031cb2d9c",
+      "title": "中国诚通：已累计使用股票回购增持再贷款资金增持上市公司股票超600亿元",
+      "category": "china",
+      "pushed_at": "2026-12-30T10:39:03.367348+00:00"
+    },
+    {
+      "url_norm": "https://www.jiemian.com/article/15506672.html",
+      "title_fp": "ce19b8f1664d45a4",
+      "title": "生态环境部加强新生产机动车等移动源排放达标监管",
+      "category": "china",
+      "pushed_at": "2026-12-30T10:39:03.367348+00:00"
+    },
+    {
+      "url_norm": "https://wallstreetcn.com/livenews/3223420",
+      "title_fp": "f20470914fbccd8a",
+      "title": "速腾聚创发布空间相机 SC1 ，切入物理 AI 数据基础设施新市场",
+      "category": "china",
+      "pushed_at": "2026-12-30T10:39:03.367348+00:00"
+    },
+    {
+      "url_norm": "https://www.thepaper.cn/newsdetail_forward_34810159",
+      "title_fp": "1b073b6bc052ded3",
+      "title": "南京警方：“南大碎尸案”仍在持续盯办中",
+      "category": "china",
+      "pushed_at": "2026-12-30T10:39:03.367348+00:00"
+    }
+  ]
 }
