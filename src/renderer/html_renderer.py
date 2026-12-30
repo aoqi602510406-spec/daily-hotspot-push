@@ -141,6 +141,7 @@ def render_card_html(
     stats: Dict[str, Any],
     full_report_url: str = "",
     generated_at: Optional[datetime] = None,
+    for_wechat_push: bool = False,
 ) -> str:
     """生成微信端阅读友好的全内联样式精简 HTML 卡片。"""
     now_bjt = (generated_at or datetime.now(timezone.utc)).astimezone(BJT)
@@ -179,13 +180,27 @@ def render_card_html(
             """
         )
 
-    footer_href = full_report_url.strip() or "./index.html"
-    footer_cta = (
-        f'<a href="{_esc(footer_href)}" target="_blank" rel="noopener noreferrer" '
-        f'style="display:inline-block;padding:10px 22px;background:#0F172A;color:#FFFFFF;'
-        f'font-size:13.5px;font-weight:600;text-decoration:none;border-radius:999px;">'
-        f'查看今日完整榜单（{int(stats.get("full_count", 0))} 条）→</a>'
-    )
+    clean_report_url = full_report_url.strip()
+    if clean_report_url.startswith(("http://", "https://")):
+        footer_cta = (
+            f'<a href="{_esc(clean_report_url)}" target="_blank" rel="noopener noreferrer" '
+            f'style="display:inline-block;padding:10px 22px;background:#0F172A;color:#FFFFFF;'
+            f'font-size:13.5px;font-weight:600;text-decoration:none;border-radius:999px;">'
+            f'查看今日完整榜单（{int(stats.get("full_count", 0))} 条）→</a>'
+        )
+    elif not for_wechat_push:
+        footer_cta = (
+            f'<a href="./index.html" target="_blank" rel="noopener noreferrer" '
+            f'style="display:inline-block;padding:10px 22px;background:#0F172A;color:#FFFFFF;'
+            f'font-size:13.5px;font-weight:600;text-decoration:none;border-radius:999px;">'
+            f'查看今日完整榜单（{int(stats.get("full_count", 0))} 条）→</a>'
+        )
+    else:
+        footer_cta = (
+            '<div style="display:inline-block;padding:7px 14px;background:#F8FAFC;color:#64748B;'
+            'font-size:12px;border-radius:999px;border:1px solid #E2E8F0;">'
+            '提示：开启 GitHub Pages 并配置 FULL_REPORT_URL 后即可在此直达完整榜单</div>'
+        )
 
     return f"""<!DOCTYPE html>
 <html lang="zh-CN">

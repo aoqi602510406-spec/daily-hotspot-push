@@ -163,6 +163,15 @@ def main() -> int:
         stats=stats,
         full_report_url=full_report_url,
         generated_at=now_utc,
+        for_wechat_push=False,
+    )
+    push_card_html = render_card_html(
+        card_by_category=card_by_cat,
+        source_statuses=all_statuses,
+        stats=stats,
+        full_report_url=full_report_url,
+        generated_at=now_utc,
+        for_wechat_push=True,
     )
     index_html = render_index_html(
         full_items=full_items,
@@ -208,7 +217,7 @@ def main() -> int:
     else:
         push_results = push_all_channels(
             title=push_title,
-            html_content=card_html,
+            html_content=push_card_html,
             card_by_category=card_by_cat,
             full_report_url=full_report_url,
         )
