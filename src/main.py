@@ -152,14 +152,24 @@ def main() -> int:
     existing_history = result["existing_history"]
     history_days = int(result["history_days"])
 
-    # 3. 零 Key 英文免费顺手翻译（仅翻译进入完整榜单的条目，提速且防限流）
+    # 3. 零 Key 英文免费顺手翻译（仅翻译进入完整榜单的条目，优先保障微信卡片条目）
     env_translate = os.getenv("ENABLE_TRANSLATE", "true").strip().lower() not in ("0", "false", "no")
     enable_translate = env_translate and (not args.no_translate)
-    trans_stats = translate_items(full_items, enabled=enable_translate, timeout=6)
+    card_id_set = {it.id for it in card_items}
+    trans_stats = translate_items(
+        full_items,
+        enabled=enable_translate,
+        timeout=8,
+        priority_ids=card_id_set,
+    )
+    engine_summary = ", ".join(f"{k}:{v}" for k, v in (trans_stats.get("engines") or {}).items()) or "无"
     print(
         f"\n[免费翻译] 状态={'开启' if enable_translate else '关闭'} | "
-        f"待译={trans_stats['attempted']} | 成功={trans_stats['translated']} | 回退原文={trans_stats['failed']}"
+        f"待译={trans_stats['attempted']} | 成功={trans_stats['translated']} | "
+        f"回退原文={trans_stats['failed']} | 引擎={engine_summary}"
     )
+    if trans_stats.get("errors"):
+        print(f"  [翻译降级日志] {' ; '.join(trans_stats['errors'])}")
 
     # 4. 渲染微信卡片 HTML 与完整榜单静态页
     now_utc = datetime.now(timezone.utc)
