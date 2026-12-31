@@ -2,8 +2,13 @@ name: Daily Hotspot WeChat Push
 
 on:
   schedule:
-    # 北京时间每天 08:30 (UTC 00:30)
-    - cron: '30 0 * * *'
+    # 避开 UTC 整点/半点高峰拥堵；后两条为自动补推兜底，当日已推送则幂等跳过不会重复发送
+    # 北京时间 08:17 (UTC 00:17) 主触发
+    - cron: '17 0 * * *'
+    # 北京时间 08:47 (UTC 00:47) 补推兜底 1
+    - cron: '47 0 * * *'
+    # 北京时间 09:23 (UTC 01:23) 补推兜底 2
+    - cron: '23 1 * * *'
   workflow_dispatch:
     inputs:
       dry_run:
@@ -27,20 +32,62 @@ concurrency:
 jobs:
   fetch-and-push:
     runs-on: ubuntu-latest
+    outputs:
+      skipped: ${{ steps.guard.outputs.skipped }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Check if already pushed today (BJT)
+        id: guard
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ]; then
+            echo "skipped=false" >> "$GITHUB_OUTPUT"
+            echo "Trigger=${{ github.event_name }}: skipping idempotency guard."
+            exit 0
+          fi
+          python3 - <<'PY'
+          import json
+          import os
+          from datetime import datetime, timedelta, timezone
+          from pathlib import Path
+
+          bjt = timezone(timedelta(hours=8))
+          today_bjt = datetime.now(bjt).strftime("%Y-%m-%d")
+          last_date = ""
+          p = Path("data/history.json")
+          if p.exists():
+              try:
+                  data = json.loads(p.read_text(encoding="utf-8"))
+                  last_date = str(data.get("last_pushed_bjt_date") or "").strip()
+                  if not last_date and data.get("updated_at"):
+                      dt = datetime.fromisoformat(str(data["updated_at"]).replace("Z", "+00:00"))
+                      if dt.tzinfo is None:
+                          dt = dt.replace(tzinfo=timezone.utc)
+                      last_date = dt.astimezone(bjt).strftime("%Y-%m-%d")
+              except Exception as exc:
+                  print(f"Warn: failed to parse history.json: {exc}")
+
+          skipped = (last_date == today_bjt)
+          print(f"today_bjt={today_bjt}, last_pushed_bjt_date={last_date or '(none)'}, skipped={skipped}")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+              f.write(f"skipped={'true' if skipped else 'false'}\n")
+          PY
+
       - name: Set up Python 3.12
+        if: steps.guard.outputs.skipped != 'true'
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
           cache: 'pip'
 
       - name: Install dependencies
+        if: steps.guard.outputs.skipped != 'true'
         run: pip install -r requirements.txt
 
       - name: Run daily aggregator & push
+        if: steps.guard.outputs.skipped != 'true'
         env:
           PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
           WXPUSHER_SPT: ${{ secrets.WXPUSHER_SPT }}
@@ -53,22 +100,26 @@ jobs:
         run: |
           if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
             python src/main.py --dry-run
+          elif [ "${{ github.event_name }}" = "schedule" ]; then
+            python src/main.py --skip-if-pushed-today
           else
             python src/main.py
           fi
 
       - name: Commit updated dedup history
-        if: github.event.inputs.dry_run != 'true'
+        if: steps.guard.outputs.skipped != 'true' && github.event.inputs.dry_run != 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/history.json
           if ! git diff --cached --quiet; then
             git commit -m "chore: update 7-day push history"
+            git pull --rebase --autostash origin "${{ github.ref_name }}" || true
             git push
           fi
 
       - name: Upload dist preview artifact
+        if: steps.guard.outputs.skipped != 'true'
         uses: actions/upload-artifact@v4
         with:
           name: daily-hotspot-html
@@ -76,13 +127,13 @@ jobs:
           retention-days: 7
 
       - name: Upload Pages artifact (optional)
-        if: vars.ENABLE_PAGES == 'true'
+        if: steps.guard.outputs.skipped != 'true' && vars.ENABLE_PAGES == 'true'
         uses: actions/upload-pages-artifact@v3
         with:
           path: dist/
 
   deploy-pages:
-    if: vars.ENABLE_PAGES == 'true'
+    if: vars.ENABLE_PAGES == 'true' && needs.fetch-and-push.outputs.skipped != 'true'
     needs: fetch-and-push
     runs-on: ubuntu-latest
     environment:

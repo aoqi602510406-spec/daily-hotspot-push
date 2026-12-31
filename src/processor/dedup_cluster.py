@@ -82,6 +82,29 @@ def _title_similarity(norm_a: str, toks_a: Set[str], norm_b: str, toks_b: Set[st
     return 0.65 * jaccard + 0.35 * seq
 
 
+BJT = timezone(timedelta(hours=8))
+
+
+def get_last_pushed_bjt_date(history_path: Path) -> str:
+    """读取最近一次成功推送对应的北京时间日期 (YYYY-MM-DD)，无记录返回空串。"""
+    if not history_path.exists():
+        return ""
+    try:
+        data = json.loads(history_path.read_text(encoding="utf-8"))
+        last_date = str(data.get("last_pushed_bjt_date") or "").strip()
+        if last_date:
+            return last_date
+        updated_at = str(data.get("updated_at") or "").strip()
+        if updated_at:
+            dt = datetime.fromisoformat(updated_at.replace("Z", "+00:00"))
+            if dt.tzinfo is None:
+                dt = dt.replace(tzinfo=timezone.utc)
+            return dt.astimezone(BJT).strftime("%Y-%m-%d")
+    except Exception:
+        pass
+    return ""
+
+
 def load_history(history_path: Path, keep_days: int = 7) -> Tuple[Set[str], Set[str], List[Dict[str, Any]]]:
     if not history_path.exists():
         return set(), set(), []
@@ -115,6 +138,7 @@ def save_history(
     existing_entries: List[Dict[str, Any]],
     new_items: List[NewsItem],
     keep_days: int = 7,
+    pushed_bjt_date: str | None = None,
 ) -> None:
     now = datetime.now(timezone.utc)
     cutoff = now - timedelta(days=keep_days)
@@ -134,6 +158,7 @@ def save_history(
             by_url[key] = entry
 
     now_iso = now.isoformat()
+    bjt_date = pushed_bjt_date or now.astimezone(BJT).strftime("%Y-%m-%d")
     for item in new_items:
         u_norm = normalize_url(item.url)
         t_fp = title_fingerprint(item.title)
@@ -148,6 +173,7 @@ def save_history(
     history_path.parent.mkdir(parents=True, exist_ok=True)
     payload = {
         "updated_at": now_iso,
+        "last_pushed_bjt_date": bjt_date,
         "items": list(by_url.values()),
     }
     history_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -463,4 +489,6 @@ def process_items(
         "full_items": full_items,
         "full_by_category": full_by_cat,
         "stats": stats,
+        "existing_history": existing_hist,
+        "history_days": history_days,
     }

@@ -24,7 +24,7 @@ if str(ROOT_DIR) not in sys.path:
 from src.fetchers import fetch_all_github, fetch_all_hotlists, fetch_all_rss
 from src.models import CATEGORY_META, CATEGORY_ORDER, NewsItem, SourceStatus
 from src.notifier import push_all_channels
-from src.processor import process_items, translate_items
+from src.processor import get_last_pushed_bjt_date, process_items, save_history, translate_items
 from src.renderer import render_card_html, render_index_html
 
 BJT = timezone(timedelta(hours=8))
@@ -75,6 +75,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--dry-run", action="store_true", help="本地测试模式：抓取并生成 HTML，不推送微信、不写 history.json")
     parser.add_argument("--no-translate", action="store_true", help="关闭英文标题/简介自动免费翻译")
     parser.add_argument("--write-history", action="store_true", help="即使在 --dry-run 下也更新 data/history.json")
+    parser.add_argument("--skip-if-pushed-today", action="store_true", help="若今日(北京时间)已成功推送则直接跳过（供定时兜底防重使用）")
     parser.add_argument("--timeout", type=int, default=12, help="单源请求超时时间（秒，默认 12）")
     parser.add_argument("--output-dir", type=str, default="dist", help="HTML 产物输出目录（默认 dist）")
     return parser.parse_args()
@@ -86,6 +87,14 @@ def main() -> int:
     args = parse_args()
 
     t_start = time.perf_counter()
+    history_path = ROOT_DIR / "data" / "history.json"
+    today_bjt = datetime.now(BJT).strftime("%Y-%m-%d")
+    if args.skip_if_pushed_today and not args.dry_run:
+        last_pushed_date = get_last_pushed_bjt_date(history_path)
+        if last_pushed_date == today_bjt:
+            print(f"[幂等跳过] 今日 ({today_bjt} BJT) 已完成推送，跳过重复抓取与发送。")
+            return 0
+
     sources_cfg = _load_yaml(ROOT_DIR / "config" / "sources.yaml")
     keywords_cfg = _load_yaml(ROOT_DIR / "config" / "keywords.yaml")
     default_weight = float(keywords_cfg.get("default_source_weight", 7.5))
@@ -128,20 +137,20 @@ def main() -> int:
         print("[ERROR] 所有信源均未抓取到任何有效条目，请检查网络或代理设置。")
         return 1
 
-    # 2. 去重 + 跨平台聚簇 + 规则打分
-    history_path = ROOT_DIR / "data" / "history.json"
-    should_write_history = (not args.dry_run) or args.write_history
+    # 2. 去重 + 跨平台聚簇 + 规则打分（历史文件留待推送确认后再写入）
     result = process_items(
         raw_items=all_items,
         keywords_cfg=keywords_cfg,
         history_path=history_path,
-        write_history=should_write_history,
+        write_history=False,
     )
 
     card_items: List[NewsItem] = result["card_items"]
     card_by_cat: Dict[str, List[NewsItem]] = result["card_by_category"]
     full_items: List[NewsItem] = result["full_items"]
     stats: Dict[str, Any] = result["stats"]
+    existing_history = result["existing_history"]
+    history_days = int(result["history_days"])
 
     # 3. 零 Key 英文免费顺手翻译（仅翻译进入完整榜单的条目，提速且防限流）
     env_translate = os.getenv("ENABLE_TRANSLATE", "true").strip().lower() not in ("0", "false", "no")
@@ -210,10 +219,19 @@ def main() -> int:
 
     _print_card_preview(card_by_cat)
 
-    # 5. 推送微信（--dry-run 跳过）
+    # 5. 推送微信（--dry-run 跳过），推送成功后回写历史，失败则不标记今日已推以便兜底重试
     push_title = f"每日国内外 & AI 热点 · {now_bjt.strftime('%m月%d日')}（精选{len(card_items)}条）"
+    exit_code = 0
     if args.dry_run:
         print("\n[推送状态] --dry-run 模式已跳过微信发送。")
+        if args.write_history and card_items:
+            save_history(
+                history_path,
+                existing_history,
+                card_items,
+                keep_days=history_days,
+                pushed_bjt_date=now_bjt.strftime("%Y-%m-%d"),
+            )
     else:
         push_results = push_all_channels(
             title=push_title,
@@ -222,11 +240,31 @@ def main() -> int:
             full_report_url=full_report_url,
         )
         if not push_results:
-            print("\n[推送状态] 未检测到 PUSHPLUS_TOKEN / WXPUSHER_APP_TOKEN / WECOM_WEBHOOK，已跳过发送。")
+            print("\n[推送状态] 未检测到 PUSHPLUS_TOKEN / WXPUSHER_SPT / WXPUSHER_APP_TOKEN / WECOM_WEBHOOK，已跳过发送。")
+            if card_items:
+                save_history(
+                    history_path,
+                    existing_history,
+                    card_items,
+                    keep_days=history_days,
+                    pushed_bjt_date=now_bjt.strftime("%Y-%m-%d"),
+                )
         else:
             for r in push_results:
                 mark = "成功" if r["ok"] else "失败"
                 print(f"\n[推送状态] {r['channel']}: {mark} ({r['message']})")
+            if any(r["ok"] for r in push_results):
+                if card_items:
+                    save_history(
+                        history_path,
+                        existing_history,
+                        card_items,
+                        keep_days=history_days,
+                        pushed_bjt_date=now_bjt.strftime("%Y-%m-%d"),
+                    )
+            else:
+                print("\n[ERROR] 所有已配置的微信推送通道均失败，本次不更新 history.json 以便后续兜底任务重试。")
+                exit_code = 1
 
     elapsed_total = time.perf_counter() - t_start
     print(f"\n[产物输出]")
@@ -234,7 +272,7 @@ def main() -> int:
     print(f"  - 完整榜单网页: {index_path}")
     print(f"  - 结构化数据  : {summary_json_path}")
     print(f"  - 总耗时      : {elapsed_total:.1f}s")
-    return 0
+    return exit_code
 
 
 if __name__ == "__main__":
