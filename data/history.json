@@ -1,5 +1,6 @@
 {
-  "updated_at": "2026-12-30T10:39:03.367348+00:00",
+  "updated_at": "2026-12-31T02:16:01.515856+00:00",
+  "last_pushed_bjt_date": "2026-12-31",
   "items": [
     {
       "url_norm": "https://www.qbitai.com/2026/12/520043.html",
@@ -147,6 +148,153 @@
       "title": "南京警方：“南大碎尸案”仍在持续盯办中",
       "category": "china",
       "pushed_at": "2026-12-30T10:39:03.367348+00:00"
+    },
+    {
+      "url_norm": "https://sspai.com/post/121983",
+      "title_fp": "2359bf8133184c72",
+      "title": "派早报：阿里巴巴推出 Qwen 系列新款模型等",
+      "category": "ai",
+      "pushed_at": "2026-12-31T02:16:01.515856+00:00"
+    },
+    {
+      "url_norm": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi",
+      "title_fp": "6a8908a2ed6e6524",
+      "title": "Google’s Gemini AI code breach is being investigated by the FBI",
+      "category": "ai",
+      "pushed_at": "2026-12-31T02:16:01.515856+00:00"
+    },
+    {
+      "url_norm": "https://www.theverge.com/ai-artificial-intelligence/1063028/nvidia-neocloud-coreweave-financing",
+      "title_fp": "0ab99a565da34cf6",
+      "title": "Nvidia funded an explosion of AI companies — now it might leave them hanging",
+      "category": "ai",
+      "pushed_at": "2026-12-31T02:16:01.515856+00:00"
+    },
+    {
+      "url_norm": "https://techcrunch.com/2026/12/30/how-to-turn-off-ai-in-your-google-docs",
+      "title_fp": "289fcab5161620f3",
+      "title": "How to get the AI pop-ups in your Google Docs to go away",
+      "category": "ai",
+      "pushed_at": "2026-12-31T02:16:01.515856+00:00"
+    },
+    {
+      "url_norm": "https://arxiv.org/abs/2612.40127",
+      "title_fp": "9fb8b9c623c537d9",
+      "title": "When models prefer what humans strongly reject: Revision in open-ended domains",
+      "category": "ai",
+      "pushed_at": "2026-12-31T02:16:01.515856+00:00"
+    },
+    {
+      "url_norm": "https://www.metzdowd.com/pipermail/cryptography/2026-december/039869.html",
+      "title_fp": "4836f7c1c7aaccdc",
+      "title": "Cryptography's Main-Character-Syndrome Problem",
+      "category": "ai",
+      "pushed_at": "2026-12-31T02:16:01.515856+00:00"
+    },
+    {
+      "url_norm": "https://github.com/cursor/plugins",
+      "title_fp": "fc6deacc14e8b5eb",
+      "title": "cursor/plugins",
+      "category": "github",
+      "pushed_at": "2026-12-31T02:16:01.515856+00:00"
+    },
+    {
+      "url_norm": "https://github.com/firecrawl/firecrawl",
+      "title_fp": "62d5ed59ee434069",
+      "title": "firecrawl/firecrawl",
+      "category": "github",
+      "pushed_at": "2026-12-31T02:16:01.515856+00:00"
+    },
+    {
+      "url_norm": "https://github.com/openbmb/voxcpm",
+      "title_fp": "fe360e3a4d6fd61e",
+      "title": "OpenBMB/VoxCPM",
+      "category": "github",
+      "pushed_at": "2026-12-31T02:16:01.515856+00:00"
+    },
+    {
+      "url_norm": "https://github.com/0x4m4/hexstrike-ai",
+      "title_fp": "a978d379ffac1082",
+      "title": "0x4m4/hexstrike-ai",
+      "category": "github",
+      "pushed_at": "2026-12-31T02:16:01.515856+00:00"
+    },
+    {
+      "url_norm": "https://github.com/panniantong/agent-reach",
+      "title_fp": "05c61659abf00e42",
+      "title": "Panniantong/Agent-Reach",
+      "category": "github",
+      "pushed_at": "2026-12-31T02:16:01.515856+00:00"
+    },
+    {
+      "url_norm": "https://abcnews.com/international/wirestory/russia-hits-ukrainian-military-energy-sites-ahead-pow-139255185",
+      "title_fp": "465d5ea7bd5d6fd6",
+      "title": "Russia hits Ukrainian military and energy sites ahead of POW swap and brief ceas",
+      "category": "world",
+      "pushed_at": "2026-12-31T02:16:01.515856+00:00"
+    },
+    {
+      "url_norm": "https://www.cnbc.com/2026/12/30/trump-cuba-attack-venezuela-oil.html",
+      "title_fp": "5cd36b8dda3556ed",
+      "title": "How Trump is wielding Venezuela's oil to push for regime change in Cuba",
+      "category": "world",
+      "pushed_at": "2026-12-31T02:16:01.515856+00:00"
+    },
+    {
+      "url_norm": "https://www.cnbc.com/2026/12/30/google-says-the-gemini-hack-was-material-it-hasnt-said-why.html",
+      "title_fp": "2bd2660ba7930976",
+      "title": "Google says the Gemini hack was material. It hasn’t said why",
+      "category": "world",
+      "pushed_at": "2026-12-31T02:16:01.515856+00:00"
+    },
+    {
+      "url_norm": "https://www.zaochenbao.com/news/opinion/202612/3188055.html",
+      "title_fp": "dd6bf9776b1bc2e2",
+      "title": "中国官媒：智谱等AI企业正推进国产晶片适配 近期会有好消息",
+      "category": "world",
+      "pushed_at": "2026-12-31T02:16:01.515856+00:00"
+    },
+    {
+      "url_norm": "https://www.zaochenbao.com/news/opinion/202612/3188062.html",
+      "title_fp": "9021b2a6f9fb7577",
+      "title": "李泰德：马来西亚进入全国大选倒数阶段",
+      "category": "world",
+      "pushed_at": "2026-12-31T02:16:01.515856+00:00"
+    },
+    {
+      "url_norm": "https://www.cls.cn/detail/2578008",
+      "title_fp": "73161a93a09d36ac",
+      "title": "新能源汽车废旧动力电池回收利用政策落地与企业履责推进会在京召开",
+      "category": "china",
+      "pushed_at": "2026-12-31T02:16:01.515856+00:00"
+    },
+    {
+      "url_norm": "https://www.cls.cn/detail/2578001",
+      "title_fp": "4b761ea3a032a695",
+      "title": "【风口研报·行业】AI Agent+网安威胁推高“数据灾备”重要性，分析师看好企业在灾备预算投入有望不断提升，灾备厂商和数据库厂商有望受益",
+      "category": "china",
+      "pushed_at": "2026-12-31T02:16:01.515856+00:00"
+    },
+    {
+      "url_norm": "https://www.ithome.com/1/050/101.htm",
+      "title_fp": "50fe89c7b7451f9a",
+      "title": "OpenAI 硬件副总裁：模型正推动算力基础设施进化，不排除自建晶圆厂可能",
+      "category": "china",
+      "pushed_at": "2026-12-31T02:16:01.515856+00:00"
+    },
+    {
+      "url_norm": "https://www.thepaper.cn/newsdetail_forward_34816936",
+      "title_fp": "4fc2dde2c2ed94d2",
+      "title": "外卖补贴“十条”落地！平台不得强制商家、骑手承担补贴成本",
+      "category": "china",
+      "pushed_at": "2026-12-31T02:16:01.515856+00:00"
+    },
+    {
+      "url_norm": "https://www.ithome.com/1/050/099.htm",
+      "title_fp": "67b893f8e3055c4f",
+      "title": "微软 Office 掌门人放狠话：ChatGPT 和 Claude 做的 AI 办公软件只是“玩具”",
+      "category": "china",
+      "pushed_at": "2026-12-31T02:16:01.515856+00:00"
     }
   ]
 }
