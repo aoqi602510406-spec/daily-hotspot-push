@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-31T02:16:01.515856+00:00",
-  "last_pushed_bjt_date": "2026-12-31",
+  "updated_at": "2027-01-01T07:00:39.853694+00:00",
+  "last_pushed_bjt_date": "2027-01-01",
   "items": [
     {
       "url_norm": "https://www.qbitai.com/2026/12/520043.html",
@@ -295,6 +295,153 @@
       "title": "微软 Office 掌门人放狠话：ChatGPT 和 Claude 做的 AI 办公软件只是“玩具”",
       "category": "china",
       "pushed_at": "2026-12-31T02:16:01.515856+00:00"
+    },
+    {
+      "url_norm": "https://arxiv.org/abs/2612.49335",
+      "title_fp": "ec28713618b5433f",
+      "title": "Assayer: Aggressive Compilation, Conservative Release for Tool-Using LLM Agents ",
+      "category": "ai",
+      "pushed_at": "2027-01-01T07:00:39.853694+00:00"
+    },
+    {
+      "url_norm": "https://arxiv.org/abs/2612.49247",
+      "title_fp": "680dbbb4de180f96",
+      "title": "An Agent-Native Compliance Database: Verifiable Records, Erasure and Oversight f",
+      "category": "ai",
+      "pushed_at": "2027-01-01T07:00:39.853694+00:00"
+    },
+    {
+      "url_norm": "https://www.qbitai.com/2026/12/520317.html",
+      "title_fp": "1f97990e6baa28fb",
+      "title": "Manifold AI流形空间获超 3 亿元A1轮融资，构建国产「具身 Astra」",
+      "category": "ai",
+      "pushed_at": "2027-01-01T07:00:39.853694+00:00"
+    },
+    {
+      "url_norm": "https://www.qbitai.com/2026/12/520306.html",
+      "title_fp": "74113d67f098a38e",
+      "title": "国际双榜 SOTA！百曜科技发布 RSI 生命科学研发智能体 Halo",
+      "category": "ai",
+      "pushed_at": "2027-01-01T07:00:39.853694+00:00"
+    },
+    {
+      "url_norm": "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it",
+      "title_fp": "50e0ca8bb7754410",
+      "title": "The AI graveyard: a running list of projects and startups that didn’t make it",
+      "category": "ai",
+      "pushed_at": "2027-01-01T07:00:39.853694+00:00"
+    },
+    {
+      "url_norm": "https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange",
+      "title_fp": "757a29f062eeb98e",
+      "title": "AI is coming up with math that even experts find strange",
+      "category": "ai",
+      "pushed_at": "2027-01-01T07:00:39.853694+00:00"
+    },
+    {
+      "url_norm": "https://github.com/bytedance/deer-flow",
+      "title_fp": "b669fe7b54dda020",
+      "title": "bytedance/deer-flow",
+      "category": "github",
+      "pushed_at": "2027-01-01T07:00:39.853694+00:00"
+    },
+    {
+      "url_norm": "https://github.com/soxoj/maigret",
+      "title_fp": "ae018ae381de7b21",
+      "title": "soxoj/maigret",
+      "category": "github",
+      "pushed_at": "2027-01-01T07:00:39.853694+00:00"
+    },
+    {
+      "url_norm": "https://github.com/keygraphhq/shannon",
+      "title_fp": "5647b629730226f6",
+      "title": "KeygraphHQ/shannon",
+      "category": "github",
+      "pushed_at": "2027-01-01T07:00:39.853694+00:00"
+    },
+    {
+      "url_norm": "https://github.com/shinyobjectz/raea",
+      "title_fp": "84a9bb5d97a47476",
+      "title": "shinyobjectz/raea",
+      "category": "github",
+      "pushed_at": "2027-01-01T07:00:39.853694+00:00"
+    },
+    {
+      "url_norm": "https://github.com/openbmb/minicpm-o",
+      "title_fp": "34f20c85f0eb7580",
+      "title": "OpenBMB/MiniCPM-o",
+      "category": "github",
+      "pushed_at": "2027-01-01T07:00:39.853694+00:00"
+    },
+    {
+      "url_norm": "https://www.npr.org/2026/12/31/g-s1-161835/russia-ukraine-ceasefire",
+      "title_fp": "466552dc80a0da97",
+      "title": "Russia and Ukraine enter 2-day New Year ceasefire, set to swap more prisoners",
+      "category": "world",
+      "pushed_at": "2027-01-01T07:00:39.853694+00:00"
+    },
+    {
+      "url_norm": "https://www.nytimes.com/2026/12/31/world/americas/panama-ex-president-ricardo-martinelli-convicted.html",
+      "title_fp": "a8870f2bb0f0f43d",
+      "title": "Panama’s Ricardo Martinelli Sentenced to Prison in Odebrecht Scandal",
+      "category": "world",
+      "pushed_at": "2027-01-01T07:00:39.853694+00:00"
+    },
+    {
+      "url_norm": "https://www.npr.org/2026/12/31/nx-s1-6097252/india-65-people-killed-avalanche-himalayan-kashmir",
+      "title_fp": "fb61cc1a81e72253",
+      "title": "India minister says at least 65 people have been killed in an avalanche in Himal",
+      "category": "world",
+      "pushed_at": "2027-01-01T07:00:39.853694+00:00"
+    },
+    {
+      "url_norm": "https://www.france24.com/en/europe/20270101-live-russia-and-ukraine-mark-new-year-as-truce-appears-to-hold",
+      "title_fp": "d62bc22fca596dad",
+      "title": "Live: Russia and Ukraine mark New Year as truce appears to hold",
+      "category": "world",
+      "pushed_at": "2027-01-01T07:00:39.853694+00:00"
+    },
+    {
+      "url_norm": "https://www.cnbc.com/2026/12/30/stock-market-today-live-updates.html",
+      "title_fp": "c897497df62a9676",
+      "title": "Stocks end 2026 on 4-day losing streak, cutting S&P 500's gain for the year to 6",
+      "category": "world",
+      "pushed_at": "2027-01-01T07:00:39.853694+00:00"
+    },
+    {
+      "url_norm": "https://www.cls.cn/detail/2579201",
+      "title_fp": "4e0cafac02147685",
+      "title": "我国完成万米级浮空风电试验验证",
+      "category": "china",
+      "pushed_at": "2027-01-01T07:00:39.853694+00:00"
+    },
+    {
+      "url_norm": "https://www.cls.cn/detail/2579194",
+      "title_fp": "47e86d0a8cd154cb",
+      "title": "中汽协：坚决反对美《2026年网联汽车安全法案》成法",
+      "category": "china",
+      "pushed_at": "2027-01-01T07:00:39.853694+00:00"
+    },
+    {
+      "url_norm": "https://www.thepaper.cn/newsdetail_forward_34826298",
+      "title_fp": "f8eb91f568a6a632",
+      "title": "视频丨国家主席习近平发表二〇二七年新年贺词",
+      "category": "china",
+      "pushed_at": "2027-01-01T07:00:39.853694+00:00"
+    },
+    {
+      "url_norm": "https://m.baidu.com/s",
+      "title_fp": "5093d1b07d76342c",
+      "title": "新年贺词里提到哪些事",
+      "category": "china",
+      "pushed_at": "2027-01-01T07:00:39.853694+00:00"
+    },
+    {
+      "url_norm": "https://www.ithome.com/1/050/761.htm",
+      "title_fp": "67e5a9f67e3ec614",
+      "title": "拒绝“偷师”标签：马斯克回应“ Grok 蒸馏 Claude”，转发 AI 实测数据自证",
+      "category": "china",
+      "pushed_at": "2027-01-01T07:00:39.853694+00:00"
     }
   ]
 }
