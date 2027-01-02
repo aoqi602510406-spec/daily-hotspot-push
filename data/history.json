@@ -1,6 +1,6 @@
 {
-  "updated_at": "2027-01-01T07:00:39.853694+00:00",
-  "last_pushed_bjt_date": "2027-01-01",
+  "updated_at": "2027-01-02T06:30:24.188515+00:00",
+  "last_pushed_bjt_date": "2027-01-02",
   "items": [
     {
       "url_norm": "https://www.qbitai.com/2026/12/520043.html",
@@ -442,6 +442,153 @@
       "title": "拒绝“偷师”标签：马斯克回应“ Grok 蒸馏 Claude”，转发 AI 实测数据自证",
       "category": "china",
       "pushed_at": "2027-01-01T07:00:39.853694+00:00"
+    },
+    {
+      "url_norm": "https://www.qbitai.com/2027/01/520632.html",
+      "title_fp": "591ef672727425e4",
+      "title": "爱思科技发布Agnes 3.1系列大模型，全面提升3D建模、许愿式编程与长程编程能力",
+      "category": "ai",
+      "pushed_at": "2027-01-02T06:30:24.188515+00:00"
+    },
+    {
+      "url_norm": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift",
+      "title_fp": "c133b95e4b6eec9a",
+      "title": "Anthropic says it ‘unintentionally’ sent chat and location data to a third party",
+      "category": "ai",
+      "pushed_at": "2027-01-02T06:30:24.188515+00:00"
+    },
+    {
+      "url_norm": "https://www.qbitai.com/2027/01/520518.html",
+      "title_fp": "29b903414333a76a",
+      "title": "OpenAI也在偷偷回传用户隐私数据……",
+      "category": "ai",
+      "pushed_at": "2027-01-02T06:30:24.188515+00:00"
+    },
+    {
+      "url_norm": "https://news.ycombinator.com/item",
+      "title_fp": "733a2043bc5761e3",
+      "title": "Ask HN: What tools are you using to avoid AI lock in?",
+      "category": "ai",
+      "pushed_at": "2027-01-02T06:30:24.188515+00:00"
+    },
+    {
+      "url_norm": "https://simonwillison.net/2027/jan/1/2026-in-llms",
+      "title_fp": "2b4e47857c1d2a22",
+      "title": "2026 in LLMs: The year of tools in a loop",
+      "category": "ai",
+      "pushed_at": "2027-01-02T06:30:24.188515+00:00"
+    },
+    {
+      "url_norm": "https://arxiv.org/abs/2612.49353",
+      "title_fp": "77e09e90f05a3365",
+      "title": "Discovering Covert Group-Conditional Behavior in LLMs",
+      "category": "ai",
+      "pushed_at": "2027-01-02T06:30:24.188515+00:00"
+    },
+    {
+      "url_norm": "https://github.com/unslothai/unsloth",
+      "title_fp": "e9eb68194b760ee4",
+      "title": "unslothai/unsloth",
+      "category": "github",
+      "pushed_at": "2027-01-02T06:30:24.188515+00:00"
+    },
+    {
+      "url_norm": "https://github.com/nvidia/skillevaluator",
+      "title_fp": "7d4d502da95fe5f2",
+      "title": "NVIDIA/SkillEvaluator",
+      "category": "github",
+      "pushed_at": "2027-01-02T06:30:24.188515+00:00"
+    },
+    {
+      "url_norm": "https://github.com/huggingface/speech-to-speech",
+      "title_fp": "f3a44066075b5c54",
+      "title": "huggingface/speech-to-speech",
+      "category": "github",
+      "pushed_at": "2027-01-02T06:30:24.188515+00:00"
+    },
+    {
+      "url_norm": "https://github.com/mattpocock/skills",
+      "title_fp": "0ccf46687300413c",
+      "title": "mattpocock/skills",
+      "category": "github",
+      "pushed_at": "2027-01-02T06:30:24.188515+00:00"
+    },
+    {
+      "url_norm": "https://github.com/heygen-com/hyperframes",
+      "title_fp": "61c1679fe4cdbbc4",
+      "title": "heygen-com/hyperframes",
+      "category": "github",
+      "pushed_at": "2027-01-02T06:30:24.188515+00:00"
+    },
+    {
+      "url_norm": "https://www.cnbc.com/2027/01/01/us-launches-airstrikes-against-iran.html",
+      "title_fp": "274e84f425894622",
+      "title": "Trump says the U.S. has launched airstrikes against Iran",
+      "category": "world",
+      "pushed_at": "2027-01-02T06:30:24.188515+00:00"
+    },
+    {
+      "url_norm": "https://www.france24.com/en/russia-ukraine-accuse-each-other-of-ceasefire-violations",
+      "title_fp": "bc70c079d6a4625d",
+      "title": "Russia, Ukraine accuse each other of ceasefire violations",
+      "category": "world",
+      "pushed_at": "2027-01-02T06:30:24.188515+00:00"
+    },
+    {
+      "url_norm": "https://www.nytimes.com/video/world/americas/100000011375389/what-i-saw-at-the-cuban-site-bombed-by-the-us.html",
+      "title_fp": "f894dda2ab27d36d",
+      "title": "What I Saw at the Cuban Site Bombed by the U.S.",
+      "category": "world",
+      "pushed_at": "2027-01-02T06:30:24.188515+00:00"
+    },
+    {
+      "url_norm": "https://www.nytimes.com/2027/01/01/world/americas/carney-trump-canada-tariffs.html",
+      "title_fp": "93b895e66947c45f",
+      "title": "Carney Weighs Pushing Back, as Trump Escalates Trade War With Canada",
+      "category": "world",
+      "pushed_at": "2027-01-02T06:30:24.188515+00:00"
+    },
+    {
+      "url_norm": "https://abcnews.com/international/wirestory/rescuers-search-survivors-after-avalanche-buries-village-kashmir-139295534",
+      "title_fp": "62c959a991c20409",
+      "title": "Rescuers search for survivors after avalanche in Himalayan Kashmir goes undetect",
+      "category": "world",
+      "pushed_at": "2027-01-02T06:30:24.188515+00:00"
+    },
+    {
+      "url_norm": "https://www.cls.cn/detail/2579448",
+      "title_fp": "fda38936ab3245cd",
+      "title": "英国海上贸易行动办公室发布霍尔木兹海峡航行安全警告",
+      "category": "china",
+      "pushed_at": "2027-01-02T06:30:24.188515+00:00"
+    },
+    {
+      "url_norm": "https://www.cls.cn/detail/2579462",
+      "title_fp": "2dd6974b25e8060a",
+      "title": "美驻伊拉克使馆被无人机袭击",
+      "category": "china",
+      "pushed_at": "2027-01-02T06:30:24.188515+00:00"
+    },
+    {
+      "url_norm": "https://www.jiemian.com/article/15514780.html",
+      "title_fp": "d7608101309eb364",
+      "title": "伊朗称更新打击目标清单，将打击敌人意想不到目标",
+      "category": "china",
+      "pushed_at": "2027-01-02T06:30:24.188515+00:00"
+    },
+    {
+      "url_norm": "https://www.thepaper.cn/newsdetail_forward_34837605",
+      "title_fp": "11a432b5bd379f91",
+      "title": "美媒称伊朗最高领袖位于马什哈德的地堡遭袭",
+      "category": "china",
+      "pushed_at": "2027-01-02T06:30:24.188515+00:00"
+    },
+    {
+      "url_norm": "https://www.jiemian.com/article/15514755.html",
+      "title_fp": "2b58f46cb16935b6",
+      "title": "沙特王储曾试图劝阻特朗普再袭伊朗",
+      "category": "china",
+      "pushed_at": "2027-01-02T06:30:24.188515+00:00"
     }
   ]
 }
